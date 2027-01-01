@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "schedules": {
+    "backup": {
+      "schedule": "0 4 * * *",
+      "timezone": "America/New_York",
+      "path": "/api/cron/backup",
+      "requestMethod": "GET"
+    }
+  }
+}

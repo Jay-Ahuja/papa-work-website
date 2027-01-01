@@ -1,0 +1,44 @@
+{
+  "name": "ny-lumber-remake",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "vercel-build": "node scripts/db-setup.ts && next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "db:setup": "node scripts/db-setup.ts",
+    "admin:password": "node scripts/admin-password.ts",
+    "test:e2e": "playwright test",
+    "test:parity": "node tests/parity/compare.mjs",
+    "test": "playwright test --project=unit --project=clone --project=admin --project=backups"
+  },
+  "dependencies": {
+    "@vercel/blob": "^3.0.1",
+    "@vercel/functions": "^4.0.10",
+    "animejs": "^4.5.0",
+    "next": "^16.5.3",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22.20.8",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "pixelmatch": "^8.0.0",
+    "pngjs": "^7.0.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}

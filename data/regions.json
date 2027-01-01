@@ -1,0 +1,166 @@
+[
+  {
+    "slug": "queens",
+    "name": "Queens",
+    "h1": "LUMBER & BUILDING MATERIALS DELIVERED ACROSS QUEENS",
+    "body": "Our yard is on Atlantic Ave in Richmond Hill — for most Queens jobsites we're the closest lumber yard that delivers. Call an order in before noon and same-day delivery is usually on the table. Framing packages, drywall, roofing, concrete, and hardware, straight to the curb or backyard.",
+    "areas": [
+      "Richmond Hill",
+      "Jamaica",
+      "Ozone Park",
+      "South Ozone Park",
+      "Woodhaven",
+      "Kew Gardens",
+      "Forest Hills",
+      "Rego Park",
+      "Howard Beach",
+      "Ridgewood",
+      "Jackson Heights",
+      "Elmhurst",
+      "Corona",
+      "Flushing",
+      "Astoria",
+      "Long Island City"
+    ],
+    "banner": "Same-day delivery available on orders called in before 12PM. Free delivery on orders $500+."
+  },
+  {
+    "slug": "brooklyn",
+    "name": "Brooklyn",
+    "h1": "BUILDING MATERIALS DELIVERED TO BROOKLYN JOBSITES",
+    "body": "Brooklyn renovation work moves fast, and waiting on a supplier kills the schedule. We load lumber, drywall, roofing, and masonry at our Queens yard and run it over the border daily — one delivery, one invoice, and a real person on the phone at (718) 559-0094.",
+    "areas": [
+      "East New York",
+      "Bushwick",
+      "Williamsburg",
+      "Greenpoint",
+      "Bedford-Stuyvesant",
+      "Crown Heights",
+      "Flatbush",
+      "Canarsie",
+      "Brownsville",
+      "Bay Ridge",
+      "Sunset Park",
+      "Park Slope",
+      "Cypress Hills",
+      "Sheepshead Bay"
+    ],
+    "banner": "Daily runs into Brooklyn — most orders deliver next business day; same-day often possible for nearby neighborhoods. Free delivery on orders $500+."
+  },
+  {
+    "slug": "bronx",
+    "name": "The Bronx",
+    "h1": "LUMBER & SUPPLY DELIVERY TO THE BRONX",
+    "body": "From Hunts Point industrial jobs to Riverdale renovations, we truck framing lumber, sheathing, drywall, and roofing to Bronx jobsites on scheduled runs. Send the material list, we quote it delivered — contractor Net-30 accounts available.",
+    "areas": [
+      "Mott Haven",
+      "Hunts Point",
+      "Fordham",
+      "Tremont",
+      "Morris Park",
+      "Throggs Neck",
+      "Pelham Bay",
+      "Riverdale",
+      "Kingsbridge",
+      "Soundview"
+    ],
+    "banner": "Scheduled delivery to all Bronx neighborhoods, typically next business day. Free delivery on orders $500+."
+  },
+  {
+    "slug": "manhattan",
+    "name": "Manhattan",
+    "h1": "JOBSITE DELIVERY FOR MANHATTAN CONTRACTORS",
+    "body": "Manhattan deliveries are their own trade — tight curb windows, freight elevators, and buildings with rules. We schedule to your window, wrap and stage material for fast unloading, and confirm before the truck rolls. Drywall, lumber, compound, and hardware without the borough headache.",
+    "areas": [
+      "Harlem",
+      "Washington Heights",
+      "Upper West Side",
+      "Upper East Side",
+      "Midtown",
+      "Hell's Kitchen",
+      "Chelsea",
+      "Gramercy",
+      "Lower East Side",
+      "Tribeca",
+      "Financial District"
+    ],
+    "banner": "Scheduled deliveries with confirmed time windows — tell us the building's rules and we work inside them."
+  },
+  {
+    "slug": "staten-island",
+    "name": "Staten Island",
+    "h1": "BUILDING MATERIALS DELIVERED TO STATEN ISLAND",
+    "body": "Staten Island builders shouldn't have to cross the bridge for a yard that delivers. We schedule Staten Island runs for framing packages, roofing, siding, and masonry — call it in and it shows up at the jobsite.",
+    "areas": [
+      "St. George",
+      "Stapleton",
+      "Port Richmond",
+      "West Brighton",
+      "New Dorp",
+      "Great Kills",
+      "Eltingville",
+      "Tottenville",
+      "Annadale"
+    ],
+    "banner": "Scheduled delivery runs — plan a day ahead. Free delivery on orders $500+."
+  },
+  {
+    "slug": "long-island",
+    "name": "Long Island",
+    "h1": "LUMBER DELIVERY ACROSS NASSAU & SUFFOLK",
+    "body": "From Valley Stream to Smithtown, Long Island crews use us to skip the yard run: framing lumber, PT, plywood, roofing, and drywall delivered to the driveway or the backyard, stacked where you want it.",
+    "areas": [
+      "Valley Stream",
+      "Hempstead",
+      "Freeport",
+      "Long Beach",
+      "Levittown",
+      "Hicksville",
+      "Massapequa",
+      "Babylon",
+      "Bay Shore",
+      "Islip",
+      "Huntington",
+      "Smithtown"
+    ],
+    "banner": "Nassau: typically next business day. Suffolk: scheduled runs — call to lock a date. Free delivery on orders $500+."
+  },
+  {
+    "slug": "new-jersey",
+    "name": "New Jersey",
+    "h1": "BUILDING MATERIALS DELIVERED TO NORTH & CENTRAL NJ",
+    "body": "We run trucks over the bridges for New Jersey contractors — Bergen and Hudson County jobs are a short hop from our Queens yard. Full material packages quoted delivered, one invoice, Net-30 for contractor accounts.",
+    "areas": [
+      "Jersey City",
+      "Hoboken",
+      "Newark",
+      "Elizabeth",
+      "Paterson",
+      "Hackensack",
+      "Fort Lee",
+      "Bayonne",
+      "Union",
+      "Edison",
+      "New Brunswick",
+      "Perth Amboy"
+    ],
+    "banner": "Scheduled NJ runs — call a day ahead to lock your window."
+  },
+  {
+    "slug": "westchester",
+    "name": "Westchester",
+    "h1": "LUMBER & SUPPLY DELIVERY TO WESTCHESTER COUNTY",
+    "body": "Southern Westchester is an easy run from our yard — Yonkers, Mount Vernon, and New Rochelle crews get lumber, drywall, roofing, and masonry delivered on scheduled routes without the drive down to Queens.",
+    "areas": [
+      "Yonkers",
+      "Mount Vernon",
+      "New Rochelle",
+      "White Plains",
+      "Scarsdale",
+      "Port Chester",
+      "Tarrytown",
+      "Ossining"
+    ],
+    "banner": "Scheduled delivery to southern Westchester — call to set a date."
+  }
+]
