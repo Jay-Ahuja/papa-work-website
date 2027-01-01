@@ -4,7 +4,7 @@ import Script from "next/script";
 import type { ReactNode } from "react";
 import { JsonLd } from "@/components/JsonLd";
 import { regions } from "@/lib/regions";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { OPENING_HOURS, PHONE, PHONE_INTL, POSTAL_ADDRESS, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const barlow = Barlow({
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     template: `%s — ${SITE_NAME}`,
   },
   description:
-    "Lumber yard in Richmond Hill, Queens. Lumber, drywall, roofing, concrete, and hardware delivered to your jobsite across NYC, Long Island, and NJ. Contractor Net-30 accounts. Call (718) 559-0094.",
+    `Lumber yard in Richmond Hill, Queens. Lumber, drywall, roofing, concrete, and hardware delivered to your jobsite across NYC, Long Island, and NJ. Contractor Net-30 accounts. Call ${PHONE}.`,
   keywords: [
     "lumber yard Queens",
     "building supply Richmond Hill",
@@ -86,25 +86,11 @@ const storeSchema = {
   alternateName: SITE_NAME,
   url: SITE_URL,
   image: `${SITE_URL}/logo-web.png`,
-  telephone: "+17185590094",
+  telephone: PHONE_INTL,
   priceRange: "$$",
   sameAs: ["https://www.instagram.com/ny.lumber.building.supply/"],
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "109-11 Atlantic Ave",
-    addressLocality: "Richmond Hill",
-    addressRegion: "NY",
-    postalCode: "11418",
-    addressCountry: "US",
-  },
-  openingHoursSpecification: [
-    {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-      opens: "06:00",
-      closes: "18:00",
-    },
-  ],
+  address: POSTAL_ADDRESS,
+  openingHoursSpecification: OPENING_HOURS,
   areaServed: regions.map((r) => (r.slug === "westchester" ? "Westchester County" : r.name)),
 };
 

@@ -1,4 +1,5 @@
 import { deliveryAreas, deliveryBody } from "@/lib/landing";
+import { SITE_NAME, STREET } from "@/lib/site";
 import { Accent, SectionHeading } from "./SectionHeading";
 
 const MAP_SRC =
@@ -38,7 +39,7 @@ export function Delivery() {
             allowFullScreen
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
-            title="NY Lumber & Building Supply - 109-11 Atlantic Ave, Richmond Hill, NY"
+            title={`${SITE_NAME} - ${STREET}, NY`}
           />
         </div>
       </div>

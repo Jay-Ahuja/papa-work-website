@@ -19,17 +19,26 @@ files, all under `.data/`. Delete that folder to start again with the original 1
 
 ## Putting it on Vercel
 
-1. Import the repository as a Vercel project.
-2. Under Storage, connect a **Neon** Postgres database (sets `DATABASE_URL`) and a **private Blob store**.
-3. Add these environment variables:
+1. Import the repository as a Vercel project. Its first deployment fails, because there is no database yet.
+2. Under Storage, connect a **Neon** Postgres database (sets `DATABASE_URL`) and a **private Blob store**, both for
+   Production and Preview but not Development. For Neon, also select **Preview** under "Create database branch for
+   deployment".
+3. Add these environment variables, for Production only:
    - `ADMIN_PASSWORD_HASH`: run `npm run admin:password` and copy the part after the `=`
    - `CRON_SECRET`: a random string of at least 16 letters and numbers, for the nightly backup in `vercel.json`
-4. Deploy. The build creates the tables and loads the products the first time; later builds leave the data alone.
+4. Redeploy. The build creates the tables and loads the products the first time; later builds leave the data alone.
 
-Preview deployments use the same database as production, and their builds can change its tables, unless Neon is set to
-create a branch for each one.
+With that Neon setting, each preview deployment gets its own copy of the database. Without it, previews use the live
+database and their builds can change its tables.
 
 To change the password, replace `ADMIN_PASSWORD_HASH` and redeploy. That also logs everyone out.
+
+## Changing it with v0
+
+In [v0](https://v0.app): new chat, **+**, Import from GitHub, this repository, and choose the Vercel project made above.
+v0 works on its own branch. **Publish** merges that into `main`, which updates the live site. `AGENTS.md` holds the rules
+for AI editors. v0's own editor preview runs on a practice copy of the original products, because Development has no
+`DATABASE_URL`.
 
 ## Before going live
 

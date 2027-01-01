@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteNav } from "@/components/SiteNav";
 import { getRegion, nearbyRegions } from "@/lib/regions";
-import { HOURS, PHONE, PHONE_HREF, STREET, shopCategoryHref } from "@/lib/site";
+import { HOURS, PHONE, PHONE_HREF, PHONE_INTL, POSTAL_ADDRESS, STREET, shopCategoryHref, ZIP } from "@/lib/site";
 
 interface Props {
   params: Promise<{ region: string }>;
@@ -28,7 +28,7 @@ const categories = [
 const steps = [
   {
     title: "Send the list",
-    body: "Call (718) 559-0094 or build a quote on the shop page. We confirm stock and price the same day.",
+    body: `Call ${PHONE} or build a quote on the shop page. We confirm stock and price the same day.`,
   },
   {
     title: "Pick the window",
@@ -73,15 +73,8 @@ export default async function DeliveryPage({ params }: Props) {
           provider: {
             "@type": "HardwareStore",
             name: "New York Lumber & Building Materials",
-            telephone: "+17185590094",
-            address: {
-              "@type": "PostalAddress",
-              streetAddress: "109-11 Atlantic Ave",
-              addressLocality: "Richmond Hill",
-              addressRegion: "NY",
-              postalCode: "11418",
-              addressCountry: "US",
-            },
+            telephone: PHONE_INTL,
+            address: POSTAL_ADDRESS,
           },
         }}
       />
@@ -177,7 +170,7 @@ export default async function DeliveryPage({ params }: Props) {
       </section>
 
       <footer className="bg-ink px-8 py-6 text-center text-[0.8rem] text-white-50">
-        {`New York Lumber & Building Materials · ${STREET}, NY 11418 · `}
+        {`New York Lumber & Building Materials · ${STREET}, NY ${ZIP} · `}
         {HOURS} ·{" "}
         <Link href="/" className="text-accent no-underline">
           nylumberbs.com

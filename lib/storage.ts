@@ -1,17 +1,19 @@
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { del, get, list, put } from "@vercel/blob";
-import { DATA_DIR } from "@/lib/db";
+import { DATA_DIR, ON_VERCEL } from "@/lib/db";
 
 /**
  * Uploaded photos and backups. On Vercel they go to a private Blob store;
  * elsewhere to files in DATA_DIR. File names come from our own code, never
- * from a visitor unchecked.
+ * from a visitor unchecked. The local practice database never uses the Blob
+ * store, so it can't mix its backups with the real ones.
  */
-const useBlob = () => Boolean(process.env.BLOB_STORE_ID || process.env.BLOB_READ_WRITE_TOKEN);
+const useBlob = () =>
+  Boolean(process.env.DATABASE_URL && (process.env.BLOB_STORE_ID || process.env.BLOB_READ_WRITE_TOKEN));
 
 function localPath(name: string) {
-  if (process.env.VERCEL) throw new Error("No photo storage. Connect a private Blob store to this Vercel project.");
+  if (ON_VERCEL) throw new Error("No photo storage. Connect a private Blob store to this Vercel project.");
   return path.join(DATA_DIR, "files", name);
 }
 

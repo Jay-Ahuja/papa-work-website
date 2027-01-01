@@ -1,3 +1,49 @@
+# NY Lumber website: how to work here
+
+The person asking is usually not a programmer. They describe what they want in everyday words.
+
+- Make the change they asked for and nothing else. Keep the current look: reuse the existing colours, fonts and components.
+- Answer in one or two plain sentences: what changed and where to see it. No code or technical terms.
+- If a request could mean two quite different things, ask one short question first.
+- Check phone width as well as desktop.
+
+## Where things are
+
+| To change | Edit |
+| --- | --- |
+| Home page text, category tiles, top products, services, reasons to choose us | `lib/landing.ts` |
+| Phone, email, address, opening hours | `lib/site.ts` (used everywhere; don't type them into pages). A new address also needs the map: `MAP_SRC` in `components/landing/Delivery.tsx`, and check `data/regions.json` and the texts for "Richmond Hill" |
+| Home page layout | `components/landing/` |
+| Shop and product pages | `components/shop/`, `app/shop/`, `app/product/` |
+| Delivery area pages | `data/regions.json`, `app/delivery/` |
+| Colours, fonts, hero photo | `app/globals.css` (Tailwind v4, no config file, Preflight left out on purpose) |
+| Pictures | add to `public/images/` |
+
+## Products are not in the code
+
+Products, prices, stock, product photos and shop categories live in the database. They are changed at `/admin` on the
+live site. When asked to change one, say so and make no code change. Editing `data/products.json` does nothing to the
+live site: it only fills an empty database. What you see in the editor's preview is a practice copy of the original
+products.
+
+## Ask before touching
+
+These protect the live shop. Change them only if the person clearly asks for it, and first say in plain words what could
+go wrong:
+
+- `lib/db/`, `scripts/`, `lib/storage.ts`: database and files. Never run SQL against the live database. Migrations in
+  `lib/db/schema.ts` are append-only: add a new one, never edit or remove an old one.
+- `lib/admin/`, `app/admin/`, `app/api/`: login, saving, backups, quote requests. Never remove a `requireAdmin()` check.
+- `vercel.json`, `next.config.ts`, environment variables, and adding, removing or upgrading packages.
+
+## Checking your work
+
+- Run `npm run typecheck`. Don't run `npm run build` or a second server while the dev server is running: both would
+  open the same local database. The preview deployment does the full build.
+- The tests in `tests/` expect the original wording and numbers. If a requested change makes one wrong, update that test.
+- If the dev server log says a cross-origin request was blocked, add the exact hostname it prints to
+  `allowedDevOrigins` in `next.config.ts`.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

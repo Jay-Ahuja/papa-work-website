@@ -4,7 +4,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteNav } from "@/components/SiteNav";
 import { getCatalog } from "@/lib/products";
-import { HOURS, PHONE, PHONE_HREF, SITE_URL, STREET, shopCategoryHref } from "@/lib/site";
+import { HOURS, PHONE, PHONE_HREF, SITE_URL, STREET, shopCategoryHref, ZIP } from "@/lib/site";
 
 interface Props {
   params: Promise<{ sku: string }>;
@@ -128,7 +128,7 @@ export default async function ProductPage(props: Props) {
             </a>
           </div>
           <div className="text-[0.8rem] leading-[1.7] text-stone">
-            {`New York Lumber & Building Materials · ${STREET}, NY 11418 · `}
+            {`New York Lumber & Building Materials · ${STREET}, NY ${ZIP} · `}
             {HOURS}
           </div>
         </div>

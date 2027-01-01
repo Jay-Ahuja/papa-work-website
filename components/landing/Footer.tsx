@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Logo } from "@/components/Logo";
 import { footerBlurb, footerServices, footerShop } from "@/lib/landing";
 import { regions } from "@/lib/regions";
-import { EMAIL, PHONE, PHONE_HREF, SITE_NAME, STREET, shopCategoryHref } from "@/lib/site";
+import { EMAIL, HOURS, PHONE, PHONE_HREF, SITE_NAME, STREET, shopCategoryHref } from "@/lib/site";
 
 const item = "block py-[0.2rem] font-body text-[0.8rem] font-medium text-white-65 no-underline";
 
@@ -60,7 +60,8 @@ export function Footer() {
               {EMAIL}
             </a>
             <span className={item}>{STREET}, NY</span>
-            <span className={item}>Mon‑Sat: 6AM‑6PM</span>
+            {/* "Mon-Sat: 6AM-6PM" with hyphens that don't break across lines */}
+            <span className={item}>{HOURS.replace(" ", ": ").replaceAll("-", "‑")}</span>
           </Column>
         </div>
 

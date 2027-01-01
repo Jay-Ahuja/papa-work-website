@@ -9,6 +9,9 @@ import { type Db, prepareDatabase, type SeedProduct } from "./schema.ts";
 /** Where the local database, photos and backups live when Vercel's aren't connected. */
 export const DATA_DIR = path.resolve(/* turbopackIgnore: true */ process.cwd(), process.env.DATA_DIR ?? ".data");
 
+/** A deployed site. Not v0's editor: that runs the dev server, maybe with Vercel's variables. */
+export const ON_VERCEL = Boolean(process.env.VERCEL) && process.env.NODE_ENV === "production";
+
 // Kept on globalThis so a dev-server reload doesn't open the database twice.
 const store = globalThis as { __db?: Promise<Db> };
 
@@ -30,7 +33,7 @@ async function open(): Promise<Db> {
     attachDatabasePool(pool);
     return postgresDb(pool);
   }
-  if (process.env.VERCEL)
+  if (ON_VERCEL)
     throw new Error("DATABASE_URL is not set. Connect a Postgres database to this Vercel project.");
 
   await mkdir(DATA_DIR, { recursive: true });
