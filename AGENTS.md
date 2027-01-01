@@ -19,12 +19,19 @@ The person asking is usually not a programmer. They describe what they want in e
 | Colours, fonts, hero photo | `app/globals.css` (Tailwind v4, no config file, Preflight left out on purpose) |
 | Pictures | add to `public/images/` |
 
-## Products are not in the code
+## The site is not published yet
 
-Products, prices, stock, product photos and shop categories live in the database. They are changed at `/admin` on the
-live site. When asked to change one, say so and make no code change. Editing `data/products.json` does nothing to the
-live site: it only fills an empty database. What you see in the editor's preview is a practice copy of the original
-products.
+Changes are made and looked at in the editor's preview only. Deployments are switched off on purpose (`vercel.json`) and
+there is no live database, so a missing or failed deployment is expected. Don't try to fix it, and don't switch
+deployments on. If asked to publish, say that the site's owner does that.
+
+## Products
+
+Until the site is published, products, prices and stock are in `data/products.json`, which fills the live database once,
+on the first launch. To change one: edit that file (keep each SKU unique), stop the dev server, run
+`npm run practice:reset`, and start it again. The preview reads a practice database made from that file.
+
+After launch that file no longer does anything: products are then changed at `/admin` on the live site, not in the code.
 
 ## Ask before touching
 

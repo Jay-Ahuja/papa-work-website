@@ -10,6 +10,7 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "db:setup": "node scripts/db-setup.ts",
+    "practice:reset": "rm -rf .data/db .next",
     "admin:password": "node scripts/admin-password.ts",
     "test:e2e": "playwright test",
     "test:parity": "node tests/parity/compare.mjs",

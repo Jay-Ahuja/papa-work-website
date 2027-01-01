@@ -19,14 +19,18 @@ files, all under `.data/`. Delete that folder to start again with the original 1
 
 ## Putting it on Vercel
 
-1. Import the repository as a Vercel project. Its first deployment fails, because there is no database yet.
+Deployments are switched off until launch, so work in v0 can't put anything online. Do steps 1 to 3 first, then switch
+them on.
+
+1. Import the repository as a Vercel project, or open the one v0 made.
 2. Under Storage, connect a **Neon** Postgres database (sets `DATABASE_URL`) and a **private Blob store**, both for
    Production and Preview but not Development. For Neon, also select **Preview** under "Create database branch for
    deployment".
 3. Add these environment variables, for Production only:
    - `ADMIN_PASSWORD_HASH`: run `npm run admin:password` and copy the part after the `=`
    - `CRON_SECRET`: a random string of at least 16 letters and numbers, for the nightly backup in `vercel.json`
-4. Redeploy. The build creates the tables and loads the products the first time; later builds leave the data alone.
+4. Remove the `git` part from `vercel.json`, and the section "The site is not published yet" from `AGENTS.md`, and push
+   to `main`. The build creates the tables and loads the products the first time; later builds leave the data alone.
 
 With that Neon setting, each preview deployment gets its own copy of the database. Without it, previews use the live
 database and their builds can change its tables.
@@ -35,10 +39,9 @@ To change the password, replace `ADMIN_PASSWORD_HASH` and redeploy. That also lo
 
 ## Changing it with v0
 
-In [v0](https://v0.app): new chat, **+**, Import from GitHub, this repository, and choose the Vercel project made above.
-v0 works on its own branch. **Publish** merges that into `main`, which updates the live site. `AGENTS.md` holds the rules
-for AI editors. v0's own editor preview runs on a practice copy of the original products, because Development has no
-`DATABASE_URL`.
+In [v0](https://v0.app): new chat, **+**, Import from GitHub, this repository. No database or other setup is needed: the
+editor's preview runs on a practice copy of the products. v0 saves to its own branch. **Publish** merges that branch into
+`main`, which also updates the live site once deployments are on. `AGENTS.md` holds the rules for AI editors.
 
 ## Before going live
 
